@@ -1,0 +1,16 @@
+{
+  "GroupName": "k8s-cluster-sg",
+  "Description": "Security group for K8s cluster on EC2",
+  "IngressRules": [
+    { "Protocol": "tcp", "FromPort": 22,    "ToPort": 22,    "CidrIp": "0.0.0.0/0", "Note": "SSH (lock down to your IP in prod)" },
+    { "Protocol": "tcp", "FromPort": 6443,  "ToPort": 6443,  "CidrIp": "0.0.0.0/0", "Note": "Kubernetes API server" },
+    { "Protocol": "tcp", "FromPort": 2379,  "ToPort": 2380,  "Self": true,           "Note": "etcd server client API (intra-cluster only)" },
+    { "Protocol": "tcp", "FromPort": 10250, "ToPort": 10250, "Self": true,           "Note": "Kubelet API" },
+    { "Protocol": "tcp", "FromPort": 10257, "ToPort": 10257, "Self": true,           "Note": "kube-controller-manager" },
+    { "Protocol": "tcp", "FromPort": 10259, "ToPort": 10259, "Self": true,           "Note": "kube-scheduler" },
+    { "Protocol": "tcp", "FromPort": 30000, "ToPort": 32767, "CidrIp": "0.0.0.0/0", "Note": "NodePort service range" },
+    { "Protocol": "tcp", "FromPort": 80,    "ToPort": 80,    "CidrIp": "0.0.0.0/0", "Note": "HTTP" },
+    { "Protocol": "tcp", "FromPort": 443,   "ToPort": 443,   "CidrIp": "0.0.0.0/0", "Note": "HTTPS" },
+    { "Protocol": "tcp", "FromPort": 8080,  "ToPort": 8080,  "CidrIp": "0.0.0.0/0", "Note": "Jenkins UI" }
+  ]
+}

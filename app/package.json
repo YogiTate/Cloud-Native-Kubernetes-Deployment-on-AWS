@@ -1,0 +1,11 @@
+{
+  "name": "cloud-native-k8s-app",
+  "version": "1.0.0",
+  "description": "Sample app for Cloud-Native Kubernetes Deployment on AWS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node -e \"require('./server.js'); setTimeout(() => process.exit(0), 200)\""
+  },
+  "license": "MIT"
+}
